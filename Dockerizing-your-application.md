@@ -120,3 +120,9 @@ docker run --rm -it \
         brainlife/yourapp
 ```
 
+## README
+
+Once you know that your container works, you should push your container to docker hub and update the README of your git repo to include instructions about how to run your container.
+
+Please see [brainlife/life](https://hub.docker.com/r/brainlife/life/) as an example.
+
