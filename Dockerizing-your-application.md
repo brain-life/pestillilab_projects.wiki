@@ -64,24 +64,29 @@ Unless your application sorely consists of matlab, you may want to create anothe
 
 Before you start working on Dockerfile, make sure you are already familiar with the basic concepts of Docker and [how to build docker container](https://docs.docker.com/engine/reference/builder/). 
 
-All Docker container has base container that you derive your container from. If your application uses Matlab, then I recommend using brain-life's Matlab container. Or you can use vanilla OS like Ubuntu, CentOS, that you are most familiar with. There is also a [neurodebian[(https://store.docker.com/images/63dbd2e1-f29e-498b-8b16-1477770ae733?tab=description) container for most neuroscience applications.
+All Docker containers have a base-container. This base is used to derive all other containers. If your application uses Matlab, then I recommend using[the Brain-Life Docker Container](https://hub.docker.com/r/brainlife/mcr/). Alternatively, you could also use a more general OS container such as a Ubuntu, CentOS. The [neurodebian container](https://store.docker.com/images/63dbd2e1-f29e-498b-8b16-1477770ae733?tab=description) is agood alternative.
 
-On this example, I am going to use `brainlife/mcr:R2016a` which comes with Matlab on CentOS6.
+On this example, I am going to use [the LiFE Docker Container](https://github.com/brain-life/app-life/blob/master/Dockerfile) as a template (this was compiled using MCR:2016a on Ubuntu Linux compatible with NeuroDebian), but we are going to [app-dtiinit](https://github.com/brain-life/app-dtiinit) as example to build a Docker container. To start:
 
+1. cd into your local app-dtiinit folder (this folder should have the main file). 
+2. copy the Dockerfile from [online](https://github.com/brain-life/app-life/blob/master/Dockerfile) into the current directory.
+3. Open the `Dockerfile` and add the following lines, which will add a series of Docker commands: 
+
+3.1 Set the Docker base image and maintainer.
 ```
 FROM brainlife/mcr:R2016a
 MAINTAINER Your Name <youremail@iu.edu>
 ```
 
-Then, you will need to install any software packages necessary to run your app. For example, if you need to install freesurfer, add something like following to your Dockerfile.
+3.2 Add dependencies. 
+This app requires the external, package FSL  to add this dependency we will the following lines to the Dockerfile.
 
 ```
-ENV FREESURFER_HOME=/usr/local/freesurfer PATH=$PATH:$FREESURFER_HOME
-# Configure bashrc to source FreeSurferEnv.sh
-RUN /bin/bash -c ' echo -e "source $FREESURFER_HOME/FreeSurferEnv.sh &>/dev/null" >> /root/.bashrc '
+RUN sudo apt-get install fsl-complete
 ```
 
-Now, we want to put the entire content of you git repo (or just /msa if your app only runs Matlab) on to this container somewhere. I am going to put it under /app.
+3.3 Add the app-dtiinit to the Docker. 
+We want to put the entire content of you git repository (in our example because we have some MatLab code, the repository has been previously made into a standalone executable and compiled and the compiled version is under app-dtiinit/msa) on to this container somewhere. I am going to put it under /app.
 ```
 ADD . /app
 ```
