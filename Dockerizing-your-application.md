@@ -1,10 +1,10 @@
-This document describes steps to dockerize your applications. 
+This document describes steps to dockerize your MatLab applications using the MatLab compiler as an intermediate step. 
 
-To build docker container, you will need docker engine. I recommend installing Docker on your machine and do following on that machine.
+To build docker container, you will need docker engine. We recommend [installing Docker on your machine](https://docs.docker.com/machine/install-machine/) and do the following on the same machine.
 
 ## Git Repo
 
-Make sure that your application is hosted in Github. You can use your personal organization, or /brain-life. All following steps assumes that you are making changes inside a cloned git repo on your machine.
+Make sure that your application is hosted on Github. Ideally, you should publish Brain-Life Apps at [Brain-Life](www.github.com/brain-life/), but you can also use your personal account or a different organization. All following steps assumes that you are making changes inside a cloned git repo on a machine on which you can gain root access, this is required by [Docker](https://docs.docker.com/engine/security/security/).
 
 ## config.json
 
@@ -19,7 +19,7 @@ disp(config.some.param);
 
 jsonlab comes from `https://github.com/fangq/jsonlab.git`
 
-Input parameter should include paths to various input files, or command line parameters passed to variou sub processes. By using config.json, it makes it easier to run it via Docker. (It also prepares your application to be more [ABCD Specification](https://github.com/soichih/abcd-spec) compatible.)
+Input parameter should include paths to various input files, or command line parameters passed to various sub-processes. By using config.json, it makes it easier to run it via Docker. (It also prepares your application to be more [ABCD Specification](https://github.com/soichih/abcd-spec) compatible.)
 
 ## Output files
 
@@ -27,7 +27,12 @@ Your application should generate any output to current working directory `pwd` (
 
 ## Compile Matlab
 
-All Matlab scripts needs to be compiled to a binary format using `mcc` command inside Matlab. The easiest way to do this is to first run your application in Matlab UI (just to make sure that it has all the path setup properly), then run something like following inside Matlab.
+All Matlab scripts need to be compiled to a binary format using the [`mcc` MatLab command](https://www.mathworks.com/help/compiler/mcc.html). The easiest way to do this is to run something like commands below inside MatLab. We suggest that before you do this you test your brain-life application in MatLab. Below we provide one example compiling a standalone only using MatLab files (first example) and one also adding other files, such as MEX files (second example).
+
+```
+mkdir msa
+mcc -m main -R -nodisplay -d msa
+```
 
 ```
 mkdir msa
@@ -35,18 +40,18 @@ mcc -m main -R -nodisplay  -a /N/u/hayashis/BigRed2/git/encode/mexfiles -d msa
 ```
 
 * `-m ...` tells the name of the main entry function (in this case it's `main`) of your application (it reads your config.json and runs the whole application)
-* `-R -nodisplay` sets the command line options you'd normally pass when you run matlab on command line.
-* `-a ...` is used to *add* non matlab files as part of the executable so that your executable can find it at runtime.
+* `-R -nodisplay` sets the command line options you'd normally pass when you run MatLab on the command line.
+* `-a ...` is used to *add* non-matlab files as part of the executable so that your executable can find it at runtime.
 * -d ...` tells where to output the generated binary. You should avoid writing it out to the application root directory; mcc generates a lot of files
 
 * You can use OpenMP to parallelize your application for Docker.
-* mcc compiled application can't run certain Matlab statements; like addpath(). You might need to create a stripped down version of main function that does not include those statements (or wrap them inside a if statement that gets executed only when you run it)
+* mcc compiled application can't run certain Matlab statements; like addpath(). You might need to create a stripped down version of the main function that does not include those statements (or wrap them inside a if statement that gets executed only when you run it)
 
-If you don't have matlab installed on your machine, then you should first checkout your repo on a directory accessible via Karst desktop, then run mcc on Matlab on Karst desktop. Then commit and `git push` the ./msa directory, go back to your machine and do `git pull` locally.
+If you don't have MatLab installed on your machine, then you should first checkout your repo on a directory accessible via Karst desktop, then run mcc on Matlab on Karst desktop. Then commit and `git push` the ./msa directory, go back to your machine and do `git pull` locally.
 
 ## Create a bash script to run your app
 
-Unless your application sorely consists of matlab, you may want to create another bash script which will do any pre(/post)processing of the data. For example..
+Unless your application sorely consists of matlab, you may want to create another bash script which will do any pre(/post)processing of the data. For example:
 
 [docker.sh]
 ```bash
@@ -105,10 +110,10 @@ Now, create a sample config.json on your current directory to be used..
 }
 ```
 
-Build the container (make sure to name it something like like `-t brainlife/someapp`), 
+Build the container (make sure to name it something like `-t brainlife/someapp`), 
 
 ```
-docker build -t brainlife/check .
+docker build -t brainlife/check.
 ```
 
 Then run it to test it
@@ -122,7 +127,7 @@ docker run --rm -it \
 
 ## README
 
-Once you know that your container works, you should push your container to docker hub and update the README of your git repo to include instructions about how to run your container.
+Once you know that your container works, you should push your container to docker hub and update the README of your git repo to include instructions on how to run your container.
 
 Please see [brainlife/life](https://hub.docker.com/r/brainlife/life/) as an example.
 
