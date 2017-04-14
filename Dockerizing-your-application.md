@@ -31,7 +31,7 @@ All Matlab scripts needs to be compiled to a binary format using `mcc` command i
 
 ```
 mkdir msa
-mcc -m main -R -nodisplay  -a /N/u/hayashis/BigRed2/git/encode/mexfiles -d msa`
+mcc -m main -R -nodisplay  -a /N/u/hayashis/BigRed2/git/encode/mexfiles -d msa
 ```
 
 * `-m ...` tells the name of the main entry function (in this case it's `main`) of your application (it reads your config.json and runs the whole application)
