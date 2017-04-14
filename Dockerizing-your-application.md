@@ -72,20 +72,19 @@ On this example, I am going to use [the LiFE Docker Container](https://github.co
 2. copy the Dockerfile from [online](https://github.com/brain-life/app-life/blob/master/Dockerfile) into the current directory.
 3. Open the `Dockerfile` and add the following lines, which will add a series of Docker commands: 
 
-3.1 Set the Docker base image and maintainer.
+  3.1 Set the Docker base image and maintainer.
 ```
 FROM brainlife/mcr:R2016a
 MAINTAINER Your Name <youremail@iu.edu>
 ```
 
-3.2 Add dependencies. 
-This app requires the external, package FSL  to add this dependency we will the following lines to the Dockerfile.
+  3.2 Add dependencies. This app requires the external, package FSL  to add this dependency we will the following lines to the Dockerfile.
 
 ```
 RUN sudo apt-get install fsl-complete
 ```
 
-3.3 Add the app-dtiinit to the Docker. 
+  3.3 Add the app-dtiinit to the Docker. 
 We want to put the entire content of you git repository (in our example because we have some MatLab code, the repository has been previously made into a standalone executable and compiled and the compiled version is under app-dtiinit/msa) on to this container somewhere. I am going to put it under /app.
 ```
 ADD . /app
