@@ -99,7 +99,7 @@ On this example, I am going to use [the LiFE Docker Container](https://github.co
    ENTRYPOINT ["/app/docker.sh"]
    ```
 
-Now, create a sample config.json on your current directory to be used..
+4. Now, create a sample config.json on your current directory to be used..
 
 [config.json]
 ```
@@ -110,13 +110,13 @@ Now, create a sample config.json on your current directory to be used..
 }
 ```
 
-Build the container (make sure to name it something like `-t brainlife/someapp`), 
+5. Build the container (make sure to name it something like `-t brainlife/someapp`), 
 
 ```
 docker build -t brainlife/check.
 ```
 
-Then run it to test it
+6. Then run it to test it
 
 ```
 docker run --rm -it \
