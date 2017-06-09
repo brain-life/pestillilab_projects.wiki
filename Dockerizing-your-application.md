@@ -21,6 +21,8 @@ jsonlab comes from `https://github.com/fangq/jsonlab.git`
 
 Input parameter should include paths to various input files, or command line parameters passed to various sub-processes. By using config.json, it makes it easier to run it via Docker. (It also prepares your application to be more [ABCD Specification](https://github.com/soichih/abcd-spec) compatible.)
 
+All input parameters are assumed to be text (char). You need to write your functions that are going to be MATLAB compiled with all the arguments as text. Arguments passing a number need to be given as text and within the function converted to integers values (str2num(), etc.). 
+
 ## Output files
 
 Your application should generate any output to current working directory `pwd` (But you can organize your output files by creating a sub-directories inside your current working directory).
@@ -48,6 +50,14 @@ mcc -m main -R -nodisplay  -a /N/u/hayashis/BigRed2/git/encode/mexfiles -d msa
 * mcc compiled application can't run certain Matlab statements; like addpath(). You might need to create a stripped down version of the main function that does not include those statements (or wrap them inside a if statement that gets executed only when you run it)
 
 If you don't have MatLab installed on your machine, then you should first checkout your repo on a directory accessible via Karst desktop, then run mcc on Matlab on Karst desktop. Then commit and `git push` the ./msa directory, go back to your machine and do `git pull` locally.
+
+## Loading an ENCODE fe structure from an mcc application
+
+If you are writing a function that will load a fe structure containing a sparse tensor array created by ENCODE, you need to add the following decorator above the load function:
+
+`%# function sptensor`
+
+This lets the compiler know it should include the sptensor class, which `load()` does not use by default. If you do not include this, a warning will occur when you run the function stating the sptensor class was not found and it will load as an empty field. 
 
 ## Create a bash script to run your app
 
