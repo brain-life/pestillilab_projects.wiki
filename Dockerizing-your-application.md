@@ -47,7 +47,7 @@ mcc -m main -R -nodisplay  -a /N/u/hayashis/BigRed2/git/encode/mexfiles -d msa
 * -d ...` tells where to output the generated binary. You should avoid writing it out to the application root directory; mcc generates a lot of files
 
 * You can use OpenMP to parallelize your application for Docker.
-* mcc compiled application can't run certain Matlab statements; like addpath(). You might need to create a stripped down version of the main function that does not include those statements (or wrap them inside a if statement that gets executed only when you run it). To add paths, run the addpath commands prior to compiling the application, the compilier will then add all necessary dependencies. 
+* mcc compiled application can't run certain Matlab statements; like addpath(). You might need to create a stripped down version of the main function that does not include those statements (or wrap them inside a if statement that gets executed only when you run it). To add paths, run the addpath commands prior to compiling the application, the compiler will then add all necessary dependencies. If you have a startup.m file you may want to rename it while compiling.
 
 If you don't have MatLab installed on your machine, then you should first checkout your repo on a directory accessible via Karst desktop, then run mcc on Matlab on Karst desktop. Then commit and `git push` the ./msa directory, go back to your machine and do `git pull` locally.
 
