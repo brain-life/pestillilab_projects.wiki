@@ -232,13 +232,13 @@ Congratulations! You wrote the DockerFile! You can see a full example here: "add
 
 ## Building and running your container
 
-5. Build the container (make sure to name it something like `-t brainlife/someapp`), 
+1. Build the container (make sure to name it something like `-t brainlife/someapp`), 
 
 ```
 docker build -t brainlife/check.
 ```
 
-6. Then run it to test it
+2. Then run it to test it
 
 ```
 docker run --rm -it \
@@ -247,7 +247,7 @@ docker run --rm -it \
         brainlife/yourapp
 ```
 
-7 (optional). You can also save the above two commands into separate .sh files for ease of access. 
+3 (optional). You can also save the above two commands into separate .sh files for ease of access. 
 
 ```
 vim run_docker.sh
