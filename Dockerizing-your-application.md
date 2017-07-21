@@ -8,7 +8,7 @@ Make sure that your application is hosted on Github. Ideally, you should publish
 
 ## config.json
 
-Your application should read configuration from config.json in a local (working) directory.  is an example of a sample config.json (
+Your application should read configuration from config.json in a local (working) directory. Here is an example of a sample config.json (https://github.com/brain-life/app-dipy-tracking/blob/master/config.json.template)
 
 In Matlab, you can do something like following to read json
 ```
@@ -80,13 +80,13 @@ Unless your application sorely consists of matlab, you may want to create anothe
 ./mca/main #then execute matlab binary
 ```
 
-## Create Dockerfile
+## Create Dockerfile (MatLab)
 
 Before you start working on Dockerfile, make sure you are already familiar with the basic concepts of Docker and [how to build docker container](https://docs.docker.com/engine/reference/builder/). 
 
-All Docker containers have a base-container. This base is used to derive all other containers. If your application uses Matlab, then I recommend using[the Brain-Life Docker Container](https://hub.docker.com/r/brainlife/mcr/). Alternatively, you could also use a more general OS container such as a Ubuntu, CentOS. The [neurodebian container](https://store.docker.com/images/63dbd2e1-f29e-498b-8b16-1477770ae733?tab=description) is agood alternative.
+All Docker containers have a base-container. This base is used to derive all other containers. If your application uses Matlab, then I recommend using[the Brain-Life Docker Container](https://hub.docker.com/r/brainlife/mcr/). Alternatively, you could also use a more general OS container such as a Ubuntu, CentOS. The [neurodebian container](https://store.docker.com/images/63dbd2e1-f29e-498b-8b16-1477770ae733?tab=description) is a good alternative.
 
-On this example, I am going to use [the LiFE Docker Container](https://github.com/brain-life/app-life/blob/master/Dockerfile) as a template (this was compiled using MCR:2016a on Ubuntu Linux compatible with NeuroDebian), but we are going to [app-dtiinit](https://github.com/brain-life/app-dtiinit) as example to build a Docker container. To start:
+On this example, I am going to use [the LiFE Docker Container](https://github.com/brain-life/app-life/blob/master/Dockerfile) as a template (this was compiled using MCR:2016a on Ubuntu Linux compatible with NeuroDebian), but we are going to [app-dtiinit](https://github.com/brain-life/app-dtiinit) as an example to build a Docker container. To start:
 
 1. cd into your local app-dtiinit folder (this folder should have the main file). 
 2. copy the Dockerfile from [online](https://github.com/brain-life/app-life/blob/master/Dockerfile) into the current directory.
@@ -144,6 +144,132 @@ docker run --rm -it \
         -v `pwd`:/output \
         brainlife/yourapp
 ```
+
+7 (optional). You can also save the above two commands into separate .sh files for ease of access. 
+
+```
+vim run_docker.sh
+(copy and paste into run_docker.sh
+docker run --rm -it \
+        -v /host/input:/input \
+        -v `pwd`:/output \
+        brainlife/yourapp)
+./run_docker.sh
+```
+
+Do something similar for building the container into its own build.sh file.
+
+## Create DockerFile (Python)
+There are a few differences between the Matlab and Python versions of DockerFile. Namely the version and dependencies. While the Matlab one will show how to create one from an existing DockerFile, this part will show how to create a DockerFile from scratch. Please remember to install Docker before continuing.
+
+1. In the folder of your Brain-Life application. Create a file called DockerFile.
+
+```
+vim Dockerfile
+```
+
+2. In the DockerFile, set the OS and version of Python you would like to use.
+
+```
+FROM ubuntu:16.04 (or whatever OS fits your fancy)
+FROM python:2
+```
+
+3. Now install the dependencies your application requires.
+
+To install pip and git, which you would most likely want to do, add the following to your DockerFile.
+
+```
+RUN apt-get update && apt-get install -y python-pip git
+```
+
+To pip install your dependencies add the following command:
+
+```
+RUN pip install numpy Cython your-other-dependencies
+```
+
+To git clone a repository and install from there add the following
+
+```
+RUN git clone the git url of the repository /rep-name
+RUN cd /rep-name && python setup.py build_ext --inplace
+```
+
+4. Now we need to make a folder for adding our main python files. The DockerFile will run your applications from here.
+
+```
+RUN mkdir /app
+COPY main.py /app
+COPY another necessary .py file /app
+```
+
+Copy all necessary python files into the app folder.
+
+5. We will now create a folder for the output of your application.
+
+```
+RUN mkdir /output
+WORKDIR /output
+```
+
+If you want to test your application locally, make sure you have your **local** config.json file in the output folder.
+
+6. If you did any git clones and install from the setup.py in there make sure you also set the PYTHONPATH like so
+
+If you installed everything from pip, you may skip this step.
+```
+ENV PYTHONPATH /my-git-repo:$PYTHONPATH
+```
+
+7. Finally, we add the last line to finish up our DockerFile.
+
+```
+CMD /app/main.py
+```
+
+Congratulations! You wrote the DockerFile! You can see a full example here: "add example here Aman"
+
+## Building and running your container
+
+5. Build the container (make sure to name it something like `-t brainlife/someapp`), 
+
+```
+docker build -t brainlife/check.
+```
+
+6. Then run it to test it
+
+```
+docker run --rm -it \
+        -v /host/input:/input \
+        -v `pwd`:/output \
+        brainlife/yourapp
+```
+
+7 (optional). You can also save the above two commands into separate .sh files for ease of access. 
+
+```
+vim run_docker.sh
+(copy and paste into run_docker.sh
+docker run --rm -it \
+        -v /host/input:/input \
+        -v `pwd`:/output \
+        brainlife/yourapp)
+./run_docker.sh (to run)
+```
+
+Do something similar for building the container into its own build.sh file.
+
+```
+vim run_docker.sh
+(copy and paste into build.sh)
+docker build -t brainlife/check.
+./build.sh (to run)
+```
+
+You only need to run the build once, unless you change something in your DockerFile. Otherwise you can directly run with the command or with run_docker.sh.
+
 
 ## README
 
