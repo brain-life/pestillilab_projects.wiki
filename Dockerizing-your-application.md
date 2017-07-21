@@ -1,4 +1,4 @@
-This document describes steps to dockerize your MatLab applications using the MatLab compiler as an intermediate step. 
+This document describes steps to dockerize your MatLab and Python applications using the MatLab/Python compiler as an intermediate step. 
 
 To build docker container, you will need docker engine. We recommend [installing Docker on your machine](https://docs.docker.com/machine/install-machine/) and do the following on the same machine.
 
@@ -8,13 +8,23 @@ Make sure that your application is hosted on Github. Ideally, you should publish
 
 ## config.json
 
-Your application should read configuration from config.json in a local (working) directory.
+Your application should read configuration from config.json in a local (working) directory.  is an example of a sample config.json (
 
 In Matlab, you can do something like following to read json
 ```
 addpath(genpath('/N/u/hayashis/BigRed2/git/jsonlab'))
 config = loadjson('config.json');
 disp(config.some.param);
+```
+
+In Python, you can do something like the following to read json
+```
+import json
+with open('config.json') as config_json:
+    config = json.load(config_json)
+
+# Load the data
+print(config['data_file'])
 ```
 
 jsonlab comes from `https://github.com/fangq/jsonlab.git`
