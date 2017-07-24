@@ -270,6 +270,12 @@ docker build -t brainlife/check.
 
 You only need to run the build once, unless you change something in your DockerFile. Otherwise you can directly run with the command or with run_docker.sh.
 
+You will also probably need to give your run_docker.sh and build.sh permissions.
+
+```
+chmod +x build.sh run_docker.sh
+```
+
 
 ## README
 
