@@ -119,6 +119,14 @@ On this example, I am going to use [the LiFE Docker Container](https://github.co
    ENTRYPOINT ["/app/docker.sh"]
    ```
 
+3b. Prepare for your container to be run under singularity. Singularity allows users to run your container where they don't have root access (or docker engine access). One issue with running Docker container under singularity is that, often dynamically linked libraries creates symlinks under /usr/lib64 directory when they are first executed. (TODO - explain why this fails under singularity). To setup all necessary symlinks before singularity executes the container, run ldconfig at the end of your Dockerfile
+
+   ```
+   RUN ldconfig
+   ```
+
+   For more information about singularity, please see http://singularity.lbl.gov/docs-docker#best-practices
+
 4. Now, create a sample config.json on your current directory to be used..
 
 [config.json]
