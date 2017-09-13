@@ -257,14 +257,12 @@ docker run --rm -it \
 
 3 (optional). You can also save the above two commands into separate .sh files for ease of access. 
 
+run_docker.sh
 ```
-vim run_docker.sh
-(copy and paste into run_docker.sh
 docker run --rm -it \
         -v /host/input:/input \
         -v `pwd`:/output \
-        brainlife/yourapp)
-./run_docker.sh (to run)
+        brainlife/yourapp
 ```
 
 Do something similar for building the container into its own build.sh file.
