@@ -243,7 +243,7 @@ Congratulations! You wrote the DockerFile! You can see a full example here: "add
 1. Build the container (make sure to name it something like `-t brainlife/someapp`), 
 
 ```
-docker build -t brainlife/check.
+docker build -t brainlife/check .
 ```
 
 2. Then run it to test it
